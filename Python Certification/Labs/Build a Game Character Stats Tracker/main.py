@@ -8,4 +8,18 @@ class GameCharacter:
     @property
     def name(self):
         return self._name
-    
+
+    @property
+    def health(self):
+        return self._health
+
+    @health.setter
+    def health(self, new_health):
+        if not isinstance(new_health, (int, float)):
+            raise TypeError("'health' must be a number.")
+        if new_health < 0:
+            self._health = 0
+        elif new_health > 100:
+            self._health = 100
+        else:
+            self._health = new_health
