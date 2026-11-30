@@ -39,4 +39,28 @@ class GameCharacter:
         else:
             self._mana = new_mana
 
-    
+    @property
+    def level(self):
+        return self._level
+
+    def level_up(self):
+        self._level += 1
+        self.health = 100
+        self.mana = 50
+        print(f"{self.name} leveled up to level {self.level}!")
+
+    def __str__(self):
+        return (f"Name: {self.name}\n"
+                f"Level: {self.level}\n"
+                f"Health: {self.health}\n"
+                f"Mana: {self.mana}")
+
+hero = GameCharacter('Kratos') # Creates a new character named Kratos
+print(hero)  # Displays the character's stats
+
+hero.health -= 30  # Decreases health by 30
+hero.mana -= 10    # Decreases mana by 10
+print(hero)  # Displays the updated stats
+
+hero.level_up()  # Levels up the character
+print(hero)  # Displays the stats after leveling up
