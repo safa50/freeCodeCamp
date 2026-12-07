@@ -18,7 +18,18 @@ class Movie:
         return f'{self.title} ({self.year}) - {self.duration} min, {self.director}'
 
 class TVSeries(Movie):
-    ...
+    def __init__(self, title, year, director, duration, seasons, total_episodes):
+        super().__init__(title, year, director, duration)
+
+        if seasons < 1:
+            raise ValueError('Seasons must be 1 or greater')
+        if total_episodes < 1:
+            raise ValueError('Total episodes must be 1 or greater')
+        self.seasons = seasons
+        self.total_episodes = total_episodes
+
+    def __str__(self):
+        return f'{self.title} ({self.year}) - {self.seasons} seasons, {self.total_episodes} episodes, {self.duration} min avg, {self.director}'
 
 class MediaCatalogue:
     def __init__(self):
@@ -42,6 +53,11 @@ try:
     catalogue.add(movie1)
     movie2 = Movie('Inception', 2020, 'Christopher Nolan', 150)  # This will raise a ValueError
     catalogue.add(movie2)
+
+    series1 = TVSeries('Breaking Bad', 2008, 'Vince Gilligan', 47, 5, 62)
+    catalogue.add(series1)
+    series2 = TVSeries('Game of Thrones', 2011, 'David Benioff & D. B. Weiss', 57, 8, 73)
+    catalogue.add(series2)
     print(catalogue)
 except ValueError as e:
     print(f'Validation Error: {e}')
