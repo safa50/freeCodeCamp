@@ -1,6 +1,13 @@
 class Movie:
     def __init__(self, title, year, director, duration):
-        
+        if not title.strip():
+            raise ValueError('Title cannot be empty')
+        if year < 1895:
+            raise ValueError('Year must be 1895 or later')
+        if not director.strip():
+            raise ValueError('Director cannot be empty')
+        if duration <= 0:
+            raise ValueError('Duration must be positive')
         
         self.title = title
         self.year = year
@@ -10,5 +17,8 @@ class Movie:
     def __str__(self):
         return f'{self.title} ({self.year}) - {self.duration} min, {self.director}'
 
-movie1 = Movie('The Matrix', 1999, 'The Wachowskis', 136)
-print(movie1)
+try:
+    movie1 = Movie('The Matrix', 1999, 'The Wachowskis', 136)
+    # movie2 = Movie('', 2020, 'Christopher Nolan', 150)  # This will raise a ValueError
+except ValueError as e:
+    print(f'Validation Error: {e}')
