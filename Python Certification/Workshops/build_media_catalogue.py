@@ -17,8 +17,32 @@ class Movie:
     def __str__(self):
         return f'{self.title} ({self.year}) - {self.duration} min, {self.director}'
 
+class TVSeries(Movie):
+    ...
+
+class MediaCatalogue:
+    def __init__(self):
+        self.items = []
+
+    def add(self, media_item):
+        self.items.append(media_item)
+
+    def __str__(self):
+        if not self.items:
+            return 'Media Catalogue (empty)'
+        result = f"Media Catalogue ({len(self.items)} items):\n\n"
+        for i, movie in enumerate(self.items, start=1):
+            result += f"{i}. {movie}\n"
+        return result
+
+catalogue = MediaCatalogue()
+
 try:
     movie1 = Movie('The Matrix', 1999, 'The Wachowskis', 136)
-    # movie2 = Movie('', 2020, 'Christopher Nolan', 150)  # This will raise a ValueError
+    catalogue.add(movie1)
+    movie2 = Movie('Inception', 2020, 'Christopher Nolan', 150)  # This will raise a ValueError
+    catalogue.add(movie2)
+    print(catalogue)
 except ValueError as e:
     print(f'Validation Error: {e}')
+
