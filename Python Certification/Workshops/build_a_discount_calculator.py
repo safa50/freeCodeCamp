@@ -31,17 +31,43 @@ class FixedAmountDiscount(DiscountStrategy):
     def __init__(self, amount):
         self.amount = amount
 
-        def is_applicable(self, product, user_tier):
+    def is_applicable(self, product, user_tier):
             return product.price * 0.9 > self.amount
 
+    def apply_discount(self, product):
+            return product.price - self.amount
+
+class PremiumUserDiscount(DiscountStrategy):
+    def is_applicable(self, product, user_tier):
+        return user_tier.lower() == 'premium'
+
+    def apply_discount(self, product):
+        return product.price * 0.8
+
+class DiscountEngine:
+    def __init__(self, strategies):
+        self.strategies = strategies
+
+    def calculate_best_price(self, product, user_tier):
+        prices = [product.price]
+
+        for strategy in self.strategies:
+            if strategy.is_applicable(product, user_tier):
+                discounted = strategy.apply_discount(product)
+                prices.append(discounted)
+
+        return min(prices)
 
 product = Product('Wireless Mouse', 50)
-print(product)
+# print(product)
 
-try:
-    DiscountStrategy()
-except TypeError as e:
-    print(e)
+# try:
+#     DiscountStrategy()
+# except TypeError as e:
+#     print(e)
 
-discount = PercentageDiscount(10)
-print(discount.apply_discount(product))
+# discount = PercentageDiscount(10)
+# print(discount.apply_discount(product))
+
+# fixed_discount = FixedAmountDiscount(5)
+# print(fixed_discount.apply_discount(product))
