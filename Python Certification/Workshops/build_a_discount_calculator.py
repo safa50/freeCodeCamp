@@ -17,6 +17,24 @@ class DiscountStrategy(ABC):
     def apply_discount(self, product):
         pass
 
+class PercentageDiscount(DiscountStrategy):
+    def __init__(self, percent):
+        self.percent = percent
+
+    def is_applicable(self, product, user_tier):
+        return self.percent <= 70
+
+    def apply_discount(self, product):
+        return product.price * (1 - self.percent / 100)
+
+class FixedAmountDiscount(DiscountStrategy):
+    def __init__(self, amount):
+        self.amount = amount
+
+        def is_applicable(self, product, user_tier):
+            return product.price * 0.9 > self.amount
+
+
 product = Product('Wireless Mouse', 50)
 print(product)
 
@@ -24,3 +42,6 @@ try:
     DiscountStrategy()
 except TypeError as e:
     print(e)
+
+discount = PercentageDiscount(10)
+print(discount.apply_discount(product))
