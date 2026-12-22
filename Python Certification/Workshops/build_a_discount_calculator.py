@@ -58,7 +58,15 @@ class DiscountEngine:
 
         return min(prices)
 
-product = Product('Wireless Mouse', 50)
+
+if __name__ == "__main__":
+    product = Product('Wireless Mouse', 50)
+    user_tier = 'Premium'
+    strategies = [PercentageDiscount(10), FixedAmountDiscount(5), PremiumUserDiscount()]
+
+    engine = DiscountEngine(strategies)
+    best_price = engine.calculate_best_price(product, user_tier)
+    print(f"Best price for {product.name} for {user_tier} user: ${best_price:.2f}")   
 # print(product)
 
 # try:
