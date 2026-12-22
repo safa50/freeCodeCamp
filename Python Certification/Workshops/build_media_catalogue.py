@@ -99,6 +99,6 @@ except ValueError as e:
 except MediaError as e:
     print(f'Media Error: {e}')
     print(f'Unable to add {e.obj}: {type(e.obj)}')
-# print(movie1.__doc__) #prints the docstring for the Movie class
-# print(series1.__doc__) #prints None because there is no docstring for the TVSeries class. But now it will print the docstring for the TVSeries class.
+print(movie1.__doc__) #prints the docstring for the Movie class
+print(series1.__doc__) #prints None because there is no docstring for the TVSeries class. But now it will print the docstring for the TVSeries class.
 
